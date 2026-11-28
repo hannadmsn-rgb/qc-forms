@@ -935,7 +935,7 @@
             el.textContent = 'در حال تست...';
             el.className = 'conn-status conn-none';
 
-            fetch(ep, { method: 'GET', redirect: 'follow' })
+            fetch(ep, { method: 'GET', redirect: 'manual' })
                 .then(r => r.text())
                 .then(txt => {
                     if (txt.indexOf('OK') !== -1 || txt.toLowerCase().indexOf('success') !== -1 || txt.indexOf('glue') !== -1) {
@@ -973,7 +973,7 @@
             const payload = buildPayload(record);
             return fetch(ep, {
                 method: 'POST',
-                redirect: 'follow',
+                redirect: 'manual',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify(payload)
             })
