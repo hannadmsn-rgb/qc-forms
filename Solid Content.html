@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فرم درصد جامدات چسب و هاردنر</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.3/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        :root {
+            --blue: #0088cc;
+            --red: #d90000;
+            --green: #00a651;
+            --orange: #f28c00;
+            --border-color: #222;
+        }
+
+        * {
+            box-sizing: border-box;
+            letter-spacing: normal !important;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #e9ecef;
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 18px;
+            overflow-x: hidden;
+        }
+
+        /* ================= تنظیمات اتصال ================= */
+        .settings-panel {
+            background: #fff8e1;
+            border: 2px solid #f28c00;
+            padding: 15px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 520px;
+            margin-bottom: 20px;
+        }
+        .settings-panel h4 {
+            margin: 0 0 12px 0;
+            color: #b36b00;
+            font-size: 18px;
+            text-align: center;
+        }
+        .settings-panel .form-group { margin-bottom: 10px; }
+        .settings-panel input { font-size: 15px; padding: 10px 8px; }
+        .conn-status {
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+            padding: 8px;
+            border-radius: 6px;
+            margin-top: 8px;
+        }
+        .conn-ok { background: #d4edda; color: #155724; }
+        .conn-bad { background: #f8d7da; color: #721c24; }
+        .conn-none { background: #e2e3e5; color: #383d41; }
+
+        /* ================= فرم ورودی ================= */
+        .input-panel {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 520px;
+            margin-bottom: 30px;
+        }
+
+        .input-panel h3 {
+            margin-top: 0;
+            text-align: center;
+            color: #333;
+            font-size: 26px;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 900;
+            text-align: center;
+            padding: 12px;
+            margin: 25px 0 15px 0;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #f8f9fa 0%, #e9ecef 100%);
+            box-shadow: inset 0 0 0 1px #ddd;
+        }
+        .sec-coarse { color: var(--red); border-right: 6px solid var(--red); }
+        .sec-fine { color: var(--blue); border-right: 6px solid var(--blue); }
+        .sec-hardener { color: var(--orange); border-right: 6px solid var(--orange); }
+        .sec-base { color: var(--green); border-right: 6px solid var(--green); }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            font-size: 17px;
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #444;
+        }
+
+        .row-group {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 12px 8px;
+            font-size: 19px;
+            font-family: inherit;
+            border: 2px solid #bbb;
+            border-radius: 8px;
+            text-align: center;
+            background-color: #f8f9fa;
+            color: #000;
+            font-weight: bold;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input[type="number"] { direction: ltr; }
+        input[type="number"]::placeholder { color: #ccc; font-weight: normal; }
+
+        input:focus, select:focus {
+            border-color: #007bff;
+            background-color: #fff;
+            box-shadow: 0 0 5px rgba(0,123,255,0.3);
+        }
+
+        .alarm-status {
+            margin: 15px 0;
+            padding: 14px 15px;
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            color: #856404;
+            font-weight: bold;
+            font-size: 16px;
+            text-align: center;
+            line-height: 1.6;
+        }
+        .alarm-status.active { animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255,193,7,0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(255,193,7,0); }
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            flex: 1;
+            min-width: 120px;
+        }
+        .btn:active { transform: scale(0.98); }
+
+        .btn-save { background-color: #007bff; color: white; box-shadow: 0 4px 10px rgba(0,123,255,0.3); }
+        .btn-save:active { background-color: #0056b3; }
+        .btn-download { background-color: #28a745; color: white; box-shadow: 0 4px 10px rgba(40,167,69,0.3); flex: 2; }
+        .btn-download:active { background-color: #218838; }
+        .btn-clear { background-color: #dc3545; color: white; box-shadow: 0 4px 10px rgba(220,53,69,0.3); }
+        .btn-clear:active { background-color: #c82333; }
+        .btn-sync { background-color: #6f42c1; color: white; box-shadow: 0 4px 10px rgba(111,66,193,0.3); }
+        .btn-sync:active { background-color: #5a32a3; }
+        .btn-sync:disabled { background-color: #aaa; cursor: not-allowed; }
+
+        /* ================= پنل بایگانی ================= */
+        .archive-panel {
+            width: 100%;
+            max-width: 520px;
+            margin-bottom: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .archive-panel summary {
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: 900;
+            padding: 15px;
+            background: linear-gradient(90deg, #f8f9fa, #e9ecef);
+            list-style: none;
+            text-align: center;
+            color: #333;
+            border-bottom: 2px solid #ddd;
+            user-select: none;
+        }
+        .archive-panel summary::-webkit-details-marker { display: none; }
+        .archive-panel summary::marker { content: ''; }
+        .archive-content { padding: 20px; }
+
+        .archive-filter {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        .archive-filter select { flex: 1; min-width: 120px; }
+
+        .stats-title {
+            font-size: 18px;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 12px;
+            padding: 10px;
+            background: linear-gradient(90deg, #f8f9fa, #e9ecef);
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            background: #fafafa;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 10px 8px;
+            text-align: center;
+        }
+        .stat-label { font-size: 14px; font-weight: bold; }
+        .stat-value { font-size: 22px; font-weight: 900; margin: 4px 0; }
+        .stat-count { font-size: 12px; color: #666; }
+
+        .empty-msg {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+            font-size: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .archive-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 520px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+        .archive-row {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 10px 12px;
+            background: #fafafa;
+        }
+        .ar-datetime { font-weight: 900; font-size: 17px; color: #222; }
+        .ar-inspector { font-size: 13px; color: #555; margin-top: 2px; }
+        .ar-avgs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 8px 0;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .av { padding: 2px 8px; border-radius: 4px; background: #fff; border: 1px solid #ddd; white-space: nowrap; }
+        .av.red { color: var(--red); border-color: var(--red); }
+        .av.blue { color: var(--blue); border-color: var(--blue); }
+        .av.orange { color: var(--orange); border-color: var(--orange); }
+        .av.green { color: var(--green); border-color: var(--green); }
+
+        .ar-badge {
+            display: inline-block;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-right: 6px;
+            font-weight: bold;
+        }
+        .badge-synced { background: #d4edda; color: #155724; }
+        .badge-unsynced { background: #fff3cd; color: #856404; }
+
+        .ar-actions { display: flex; gap: 6px; }
+        .ar-actions button {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            background: #007bff;
+            color: white;
+            transition: 0.15s;
+        }
+        .ar-actions button:active { transform: scale(0.97); }
+        .ar-actions button.green { background: #28a745; }
+        .ar-actions button.purple { background: #6f42c1; }
+        .ar-actions button.del { background: #dc3545; flex: 0.6; }
+
+        /* ================= جدول مخفی خروجی ================= */
+        .hidden-output {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 920px;
+            background: white;
+            padding: 30px 40px;
+            font-family: 'Vazirmatn', sans-serif;
+            direction: rtl;
+            opacity: 0;
+            pointer-events: none;
+            z-index: -9999;
+        }
+
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 4px solid #222;
+        }
+        .report-header { font-size: 46px; font-weight: 900; color: #000; }
+        .company-name { font-size: 28px; font-weight: 900; color: #444; text-align: left; }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border: 3px solid var(--border-color);
+            background: var(--border-color);
+            gap: 3px;
+            align-items: stretch;
+        }
+
+        .box {
+            background: white;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .box-title {
+            text-align: center;
+            font-size: 52px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+        .title-blue { color: var(--blue); }
+        .title-red { color: var(--red); }
+        .title-green { color: var(--green); }
+        .title-orange { color: var(--orange); }
+
+        .type-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            gap: 10px;
+        }
+        .type-box {
+            border: 2px dashed #444;
+            padding: 5px 20px;
+            min-width: 140px;
+            text-align: center;
+            font-size: 32px;
+            font-weight: 900;
+            background: #f9f9f9;
+        }
+
+        .data-table { width: 100%; border-collapse: collapse; font-size: 22px; }
+        .data-table th, .data-table td {
+            padding: 10px 5px;
+            text-align: center;
+            font-weight: bold;
+            border: 1px solid #999;
+        }
+        .data-table th { background-color: #f0f0f0; }
+        .data-table th:first-child, .data-table td:first-child {
+            text-align: right;
+            font-size: 18px;
+            width: 100px;
+            background-color: #fafafa;
+        }
+        .data-table td { font-size: 24px; }
+
+        .avg-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding: 15px 20px;
+            border: 3px solid var(--border-color);
+            background: #f8f9fa;
+        }
+        .avg-label { font-weight: 900; font-size: 30px; }
+        .avg-value {
+            font-size: 60px;
+            font-weight: 900;
+            background: #fff;
+            padding: 5px 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            line-height: 1.1;
+        }
+        .val-blue { color: var(--blue); }
+        .val-red { color: var(--red); }
+        .val-green { color: var(--green); }
+        .val-orange { color: var(--orange); }
+
+        .footer {
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            border: 3px solid var(--border-color);
+            padding: 15px 20px;
+            font-size: 22px;
+            font-weight: bold;
+            align-items: center;
+        }
+        .footer-note { text-align: center; font-size: 20px; margin-top: 10px; font-weight: normal; }
+    </style>
+</head>
+<body>
+
+    <!-- ================= تنظیمات اتصال ================= -->
+    <div class="settings-panel">
+        <h4>⚙️ تنظیمات اتصال (یک‌بار برای هر گوشی)</h4>
+        <div class="form-group">
+            <label>آدرس Apps Script (لینک .../exec):</label>
+            <input type="text" id="cfg_endpoint" placeholder="https://script.google.com/macros/s/.../exec" onfocus="this.select()">
+        </div>
+        <div class="form-group">
+            <label>نام ثبت‌کننده / شیفت:</label>
+            <input type="text" id="cfg_submitter" placeholder="مثلاً: علی - شیفت A" onfocus="this.select()">
+        </div>
+        <div class="btn-group" style="margin-top:10px;">
+            <button class="btn btn-sync" onclick="saveSettings()">💾 ذخیره تنظیمات</button>
+            <button class="btn btn-sync" onclick="testConnection()">🔌 تست اتصال</button>
+        </div>
+        <div id="connStatus" class="conn-status conn-none">وضعیت: تنظیم نشده</div>
+    </div>
+
+    <!-- ================= فرم ورودی ================= -->
+    <div class="input-panel">
+        <h3>ورود اطلاعات</h3>
+
+        <div id="alarmStatus" class="alarm-status" style="display:none;">
+            ⏰ یادآوری خودکار فعال است برای ساعت <strong id="alarmTimeText">—</strong>
+            <div style="font-size:13px; font-weight:normal; margin-top:5px;">(در صورت بستن صفحه، هنگام بازگشت مجدد اطلاع‌رسانی می‌شود)</div>
+        </div>
+
+        <div class="form-group">
+            <label>تاریخ (روز / ماه / سال):</label>
+            <div class="row-group">
+                <select id="inp_day"></select>
+                <select id="inp_month"></select>
+                <select id="inp_year"></select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>ساعت (چپ) و دقیقه (راست):</label>
+            <div class="row-group" style="direction: ltr;">
+                <select id="inp_hour" style="flex:1;"></select>
+                <span style="font-size:26px; font-weight:bold; padding:0 5px;">:</span>
+                <select id="inp_minute" style="flex:1;"></select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>بازرس کیفی:</label>
+            <input type="text" id="inp_inspector" placeholder="نام بازرس را وارد کنید">
+        </div>
+
+        <div class="section-title sec-coarse">چسب درشت</div>
+        <div class="form-group">
+            <label>نوع چسب:</label>
+            <select id="type_coarse" class="glue-type">
+                <option value="آمل و آفتاب">آمل و آفتاب</option>
+                <option value="آفتاب">آفتاب</option>
+                <option value="آمل">آمل</option>
+                <option value="آفتاب شمال">آفتاب شمال</option>
+                <option value="سامد">سامد</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>وزن ظرف (۱ / ۲ / ۳):</label>
+            <div class="row-group">
+                <input type="number" step="0.01" id="co_c1_1" placeholder="—" onfocus="this.select()">
+                <input type="number" step="0.01" id="co_c1_2" placeholder="—" onfocus="this.select()">
+                <input type="number" step="0.01" id="co_c1_3" placeholder="—" onfocus="this.select()">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>وزن چسب (۱ / ۲ / ۳):</label>
+            <div class="row-group">
+                <input type="number" step="0.01" id="co_c2_1" placeholder="—" onfocus="this.select()">
+                <input type="number" step="0.01" id="co_c2_2" placeholder="—" onfocus="this.select()">
+                <input type="number" step="0.01" id="co_c2_3" placeholder="—" onfocus="this.select()">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>وزن ظرف و چسب خشک (۱ / ۲ / ۳):</label>
+            <div class="row-group">
+                <input type="number" step="0.01" id="co_c3_1" placeholder="—" onfocus="this.select()">
+                <input type="number" step="0.01" id="co_c3_2" placeholder="—" onfocus="this.select()">
+                <input type="number" step="0.01" id="co_c3_3" placeholder="—" onfocus="this.select()">
+            </div>
+        </div>
+
+        <div class="section-title sec-fine">چسب نرم</div>
+        <div class="form-group">
+            <label>نوع چسب:</label>
+            <select id="type_fine" class="glue-type">
+                <option value="آمل و آفتاب">آمل و آفتاب</option>
+                <option value="آفتاب">آفتاب</option>
+                <option value="آمل">آمل</option>
+                <option value="آفتاب شمال">آفتاب شمال</option>
+                <option value="سامد">سامد</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>وزن ظرف (۱ / ۲ / ۳):</label>
+            <div class="row-group">
+                <input type="number" step="0.01" id="fn_c1_1" placeholder="—" onfocus="this.select()">
+                <input type="number" step="0.01" id="fn_c1_2" placeholder="—" onfocus="this.select()">
+                <input type="number" step="0.01" id="fn_c1_3" placeholder="—" onfocus="this.select()">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>وزن چسب (۱ / ۲ / ۳):</label>
+            <div class="row-group">
+                <input type="number" step="0.01" id="fn_c2_1" placeholder="—" onfocus="this.select()">
+                <input type="number" step="0.01" id="fn_c2_2" placeholder="—" onfocus="this.select()">
+                <input type="number" step="0.01" id="fn_c2_3" placeholder="—" onfocus="this.select()">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>وزن ظرف و چسب خشک (۱ / ۲ / ۳):</label>
+            <div class="row-group">
+                <input type="number" step="0.01" id="fn_c3_1" placeholder="—" onfocus="this.select()">
+                <input type="number" step="0.01" id="fn_c3_2" placeholder="—" onfocus="this.select()">
+                <input type="number" step="0.01" id="fn_c3_3" placeholder="—" onfocus="this.select()">
+            </div>
+        </div>
+
+        <div class="section-title sec-hardener">هاردنر</div>
+        <div class="form-group">
+            <label>نوع هاردنر:</label>
+            <select id="type_hardener">
+                <option value="سولفات آمونیوم">سولفات آمونیوم</option>
+                <option value="کلرید آمونیوم">کلرید آمونیوم</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>وزن ظرف (۱ / ۲ / ۳):</label>
+            <div class="row-group">
+                <input type="number" step="0.01" id="hd_c1_1" placeholder="—" onfocus="this.select()">
+                <input type="number" step="0.01" id="hd_c1_2" placeholder="—" onfocus="this.select()">
+                <input type="number" step="0.01" id="hd_c1_3" placeholder="—" onfocus="this.select()">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>وزن چسب (۱ / ۲ / ۳):</label>
+            <div class="row-group">
+                <input type="number" step="0.01" id="hd_c2_1" placeholder="—" onfocus="this.select()">
+                <input type="number" step="0.01" id="hd_c2_2" placeholder="—" onfocus="this.select()">
+                <input type="number" step="0.01" id="hd_c2_3" placeholder="—" onfocus="this.select()">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>وزن ظرف و چسب خشک (۱ / ۲ / ۳):</label>
+            <div class="row-group">
+                <input type="number" step="0.01" id="hd_c3_1" placeholder="—" onfocus="this.select()">
+                <input type="number" step="0.01" id="hd_c3_2" placeholder="—" onfocus="this.select()">
+                <input type="number" step="0.01" id="hd_c3_3" placeholder="—" onfocus="this.select()">
+            </div>
+        </div>
+
+        <div class="section-title sec-base">چسب پایه</div>
+        <div class="form-group">
+            <label>نوع چسب:</label>
+            <select id="type_base" class="glue-type">
+                <option value="آمل و آفتاب">آمل و آفتاب</option>
+                <option value="آفتاب">آفتاب</option>
+                <option value="آمل">آمل</option>
+                <option value="آفتاب شمال">آفتاب شمال</option>
+                <option value="سامد">سامد</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>وزن ظرف (۱ / ۲ / ۳):</label>
+            <div class="row-group">
+                <input type="number" step="0.01" id="bs_c1_1" placeholder="—" onfocus="this.select()">
+                <input type="number" step="0.01" id="bs_c1_2" placeholder="—" onfocus="this.select()">
+                <input type="number" step="0.01" id="bs_c1_3" placeholder="—" onfocus="this.select()">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>وزن چسب (۱ / ۲ / ۳):</label>
+            <div class="row-group">
+                <input type="number" step="0.01" id="bs_c2_1" placeholder="—" onfocus="this.select()">
+                <input type="number" step="0.01" id="bs_c2_2" placeholder="—" onfocus="this.select()">
+                <input type="number" step="0.01" id="bs_c2_3" placeholder="—" onfocus="this.select()">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>وزن ظرف و چسب خشک (۱ / ۲ / ۳):</label>
+            <div class="row-group">
+                <input type="number" step="0.01" id="bs_c3_1" placeholder="—" onfocus="this.select()">
+                <input type="number" step="0.01" id="bs_c3_2" placeholder="—" onfocus="this.select()">
+                <input type="number" step="0.01" id="bs_c3_3" placeholder="—" onfocus="this.select()">
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn btn-save" onclick="saveData()">💾 ذخیره (و ارسال به شیت)</button>
+            <button class="btn btn-download" onclick="generateAndDownload()">📸 دانلود عکس</button>
+        </div>
+        <div class="btn-group" style="margin-top:10px;">
+            <button class="btn btn-clear" onclick="clearData()">🗑️ پاک کردن فرم (شروع جدید)</button>
+        </div>
+    </div>
+
+    <!-- ================= پنل بایگانی ================= -->
+    <details class="archive-panel" id="archivePanel">
+        <summary id="archiveSummary">📚 بایگانی و آمار ماهیانه/سالیانه</summary>
+        <div class="archive-content">
+            <div class="archive-filter">
+                <select id="filter_year" onchange="renderArchive()"></select>
+                <select id="filter_month" onchange="renderArchive()"></select>
+            </div>
+
+            <div id="archiveStats"></div>
+            <div id="archiveList" class="archive-list"></div>
+
+            <div style="text-align:center; margin-top:20px;">
+                <button class="btn btn-sync" style="flex:none; padding:10px 20px; font-size:15px; min-width:0;" onclick="syncAllUnsynced()">📤 ارسال همه موارد ارسال‌نشده</button>
+                <button class="btn btn-clear" style="flex:none; padding:10px 20px; font-size:15px; min-width:0; margin-top:8px;" onclick="deleteAllArchive()">🗑️ پاک کردن کل بایگانی</button>
+            </div>
+        </div>
+    </details>
+
+    <!-- ================= جدول مخفی خروجی ================= -->
+    <div class="hidden-output" id="captureArea">
+
+        <div class="top-header">
+            <div class="report-header">درصد جامدات چسب و هاردنر</div>
+            <div class="company-name">شرکت نئوپان ۲۲ بهمن</div>
+        </div>
+
+        <div class="grid-container">
+            <div class="box">
+                <div class="box-title title-red">چسب درشت</div>
+                <div class="type-row">
+                    <span>نوع چسب:</span>
+                    <div class="type-box" id="out_type_coarse"></div>
+                </div>
+                <table class="data-table">
+                    <tr><th></th><th>۱</th><th>۲</th><th>۳</th></tr>
+                    <tr><td>وزن ظرف</td><td id="out_co_1">—</td><td id="out_co_2">—</td><td id="out_co_3">—</td></tr>
+                    <tr><td>وزن چسب</td><td id="out_co_g_1">—</td><td id="out_co_g_2">—</td><td id="out_co_g_3">—</td></tr>
+                    <tr><td>وزن ظرف و چسب خشک</td><td id="out_co_d_1">—</td><td id="out_co_d_2">—</td><td id="out_co_d_3">—</td></tr>
+                    <tr><td>جامدات</td><td id="out_co_p_1">—</td><td id="out_co_p_2">—</td><td id="out_co_p_3">—</td></tr>
+                </table>
+                <div class="avg-row">
+                    <span class="avg-label">میانگین</span>
+                    <span class="avg-value val-red" id="out_co_avg">—</span>
+                </div>
+            </div>
+
+            <div class="box">
+                <div class="box-title title-blue">چسب نرم</div>
+                <div class="type-row">
+                    <span>نوع چسب:</span>
+                    <div class="type-box" id="out_type_fine"></div>
+                </div>
+                <table class="data-table">
+                    <tr><th></th><th>۱</th><th>۲</th><th>۳</th></tr>
+                    <tr><td>وزن ظرف</td><td id="out_fn_1">—</td><td id="out_fn_2">—</td><td id="out_fn_3">—</td></tr>
+                    <tr><td>وزن چسب</td><td id="out_fn_g_1">—</td><td id="out_fn_g_2">—</td><td id="out_fn_g_3">—</td></tr>
+                    <tr><td>وزن ظرف و چسب خشک</td><td id="out_fn_d_1">—</td><td id="out_fn_d_2">—</td><td id="out_fn_d_3">—</td></tr>
+                    <tr><td>جامدات</td><td id="out_fn_p_1">—</td><td id="out_fn_p_2">—</td><td id="out_fn_p_3">—</td></tr>
+                </table>
+                <div class="avg-row">
+                    <span class="avg-label">میانگین</span>
+                    <span class="avg-value val-blue" id="out_fn_avg">—</span>
+                </div>
+            </div>
+
+            <div class="box">
+                <div class="box-title title-orange">هاردنر</div>
+                <div class="type-row">
+                    <span>نوع هاردنر:</span>
+                    <div class="type-box" id="out_type_hardener"></div>
+                </div>
+                <table class="data-table">
+                    <tr><th></th><th>۱</th><th>۲</th><th>۳</th></tr>
+                    <tr><td>وزن ظرف</td><td id="out_hd_1">—</td><td id="out_hd_2">—</td><td id="out_hd_3">—</td></tr>
+                    <tr><td>وزن چسب</td><td id="out_hd_g_1">—</td><td id="out_hd_g_2">—</td><td id="out_hd_g_3">—</td></tr>
+                    <tr><td>وزن ظرف و چسب خشک</td><td id="out_hd_d_1">—</td><td id="out_hd_d_2">—</td><td id="out_hd_d_3">—</td></tr>
+                    <tr><td>جامدات</td><td id="out_hd_p_1">—</td><td id="out_hd_p_2">—</td><td id="out_hd_p_3">—</td></tr>
+                </table>
+                <div class="avg-row">
+                    <span class="avg-label">میانگین</span>
+                    <span class="avg-value val-orange" id="out_hd_avg">—</span>
+                </div>
+            </div>
+
+            <div class="box">
+                <div class="box-title title-green">چسب پایه</div>
+                <div class="type-row">
+                    <span>نوع چسب:</span>
+                    <div class="type-box" id="out_type_base"></div>
+                </div>
+                <table class="data-table">
+                    <tr><th></th><th>۱</th><th>۲</th><th>۳</th></tr>
+                    <tr><td>وزن ظرف</td><td id="out_bs_1">—</td><td id="out_bs_2">—</td><td id="out_bs_3">—</td></tr>
+                    <tr><td>وزن چسب</td><td id="out_bs_g_1">—</td><td id="out_bs_g_2">—</td><td id="out_bs_g_3">—</td></tr>
+                    <tr><td>وزن ظرف و چسب خشک</td><td id="out_bs_d_1">—</td><td id="out_bs_d_2">—</td><td id="out_bs_d_3">—</td></tr>
+                    <tr><td>جامدات</td><td id="out_bs_p_1">—</td><td id="out_bs_p_2">—</td><td id="out_bs_p_3">—</td></tr>
+                </table>
+                <div class="avg-row">
+                    <span class="avg-label">میانگین</span>
+                    <span class="avg-value val-green" id="out_bs_avg">—</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div>تاریخ: <span id="out_date">—</span></div>
+            <div>ساعت: <span id="out_time">—</span></div>
+            <div>بازرس کیفی: <span id="out_inspector">—</span></div>
+            <div>مدیر کنترل کیفیت: <span style="font-weight:900; color: #000;">دکتر میرمهدی</span></div>
+        </div>
+        <div class="footer-note">توضیحات: اوزان به گرم</div>
+    </div>
+
+    <script>
+        let alarmTimeout = null;
+        let audioCtx = null;
+        let isCapturing = false;
+
+        const ARCHIVE_KEY = 'glueArchive';
+        const CFG_ENDPOINT_KEY = 'glueCfgEndpoint';
+        const CFG_SUBMITTER_KEY = 'glueCfgSubmitter';
+        const FORM_TYPE = 'solid_content'; // شناسه این فرم برای تفکیک در شیت
+
+        const toPersian = (str) => {
+            if(str === undefined || str === null) return '—';
+            return String(str).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+        };
+
+        const calc = (c, g, d) => {
+            const cv = parseFloat(c), gv = parseFloat(g), dv = parseFloat(d);
+            if(isNaN(cv) || isNaN(gv) || isNaN(dv) || gv === 0) return NaN;
+            return ((dv - cv) / gv) * 100;
+        };
+
+        const fmtPercent = (val) => {
+            if(isNaN(val)) return '—';
+            return toPersian(val.toFixed(1)) + '٪';
+        };
+
+        const fmtAvg = (val) => {
+            if(isNaN(val) || val === null) return '—';
+            return toPersian(val.toFixed(2)) + '٪';
+        };
+
+        const fmtNum = (val) => {
+            if(val === '' || val === undefined || val === null) return '—';
+            const n = parseFloat(val);
+            if(isNaN(n)) return '—';
+            return toPersian(n.toString());
+        };
+
+        function uid() {
+            return 'sc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 9);
+        }
+
+        function checkAllDryFilled() {
+            const sections = ['co', 'fn', 'hd', 'bs'];
+            let hasAnyInitial = false;
+            let allWithInitialHaveDry = true;
+
+            for (const sec of sections) {
+                const c1_1 = document.getElementById(`${sec}_c1_1`);
+                const c2_1 = document.getElementById(`${sec}_c2_1`);
+                const hasInitial = c1_1 && c1_1.value.trim() !== '' && c2_1 && c2_1.value.trim() !== '';
+
+                if (hasInitial) {
+                    hasAnyInitial = true;
+                    const c3_1 = document.getElementById(`${sec}_c3_1`);
+                    const c3_2 = document.getElementById(`${sec}_c3_2`);
+                    const c3_3 = document.getElementById(`${sec}_c3_3`);
+                    if (!c3_1 || c3_1.value.trim() === '' ||
+                        !c3_2 || c3_2.value.trim() === '' ||
+                        !c3_3 || c3_3.value.trim() === '') {
+                        allWithInitialHaveDry = false;
+                    }
+                }
+            }
+            return hasAnyInitial && allWithInitialHaveDry;
+        }
+
+        function hasAnyData() {
+            const sections = ['co', 'fn', 'hd', 'bs'];
+            return sections.some(sec => {
+                for (let i = 1; i <= 3; i++) {
+                    const e1 = document.getElementById(`${sec}_c1_${i}`);
+                    const e2 = document.getElementById(`${sec}_c2_${i}`);
+                    if ((e1 && e1.value.trim() !== '') || (e2 && e2.value.trim() !== '')) return true;
+                }
+                return false;
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const days = document.getElementById('inp_day');
+            for(let i=1; i<=31; i++) {
+                let opt = new Option(toPersian(i), i);
+                if(i === 12) opt.selected = true;
+                days.add(opt);
+            }
+
+            const months = document.getElementById('inp_month');
+            for(let i=1; i<=12; i++) {
+                let m = i.toString().padStart(2, '0');
+                let opt = new Option(toPersian(m), m);
+                if(i === 8) opt.selected = true;
+                months.add(opt);
+            }
+
+            const years = document.getElementById('inp_year');
+            for(let i=1403; i<=1406; i++) {
+                let opt = new Option(toPersian(i), i);
+                if(i === 1405) opt.selected = true;
+                years.add(opt);
+            }
+
+            const hours = document.getElementById('inp_hour');
+            for(let i=0; i<24; i++) {
+                let h = i.toString().padStart(2, '0');
+                let opt = new Option(toPersian(h), h);
+                if(i === 8) opt.selected = true;
+                hours.add(opt);
+            }
+
+            const minutes = document.getElementById('inp_minute');
+            for(let i=0; i<60; i++) {
+                let m = i.toString().padStart(2, '0');
+                let opt = new Option(toPersian(m), m);
+                if(i === 50) opt.selected = true;
+                minutes.add(opt);
+            }
+
+            loadSettings();
+            loadData();
+            checkPendingAlarm();
+            updateAlarmStatus();
+            populateFilters();
+            renderArchive();
+            updateConnStatus();
+        });
+
+        /* ================= تنظیمات اتصال ================= */
+
+        function loadSettings() {
+            const ep = localStorage.getItem(CFG_ENDPOINT_KEY);
+            const sub = localStorage.getItem(CFG_SUBMITTER_KEY);
+            if (ep) document.getElementById('cfg_endpoint').value = ep;
+            if (sub) document.getElementById('cfg_submitter').value = sub;
+        }
+
+        function saveSettings() {
+            const ep = document.getElementById('cfg_endpoint').value.trim();
+            const sub = document.getElementById('cfg_submitter').value.trim();
+            if (!ep) { alert('لطفاً آدرس Apps Script را وارد کنید.'); return; }
+            if (!sub) { alert('لطفاً نام ثبت‌کننده را وارد کنید.'); return; }
+            localStorage.setItem(CFG_ENDPOINT_KEY, ep);
+            localStorage.setItem(CFG_SUBMITTER_KEY, sub);
+            updateConnStatus();
+            alert('✅ تنظیمات ذخیره شد.');
+        }
+
+        function getEndpoint() { return (localStorage.getItem(CFG_ENDPOINT_KEY) || '').trim(); }
+        function getSubmitter() { return (localStorage.getItem(CFG_SUBMITTER_KEY) || '').trim(); }
+
+        function updateConnStatus() {
+            const el = document.getElementById('connStatus');
+            const ep = getEndpoint();
+            const sub = getSubmitter();
+            if (!ep || !sub) {
+                el.textContent = 'وضعیت: تنظیم نشده — لطفاً آدرس و نام را وارد و ذخیره کنید';
+                el.className = 'conn-status conn-none';
+            } else {
+                el.textContent = 'وضعیت: تنظیم شده — ثبت‌کننده: ' + sub;
+                el.className = 'conn-status conn-ok';
+            }
+        }
+
+        function testConnection() {
+            const ep = getEndpoint();
+            if (!ep) { alert('ابتدا آدرس را ذخیره کنید.'); return; }
+            const el = document.getElementById('connStatus');
+            el.textContent = 'در حال تست...';
+            el.className = 'conn-status conn-none';
+
+            fetch(ep, { method: 'GET', redirect: 'follow' })
+                .then(r => r.text())
+                .then(txt => {
+                    if (txt.indexOf('OK') !== -1 || txt.toLowerCase().indexOf('success') !== -1 || txt.indexOf('glue') !== -1) {
+                        el.textContent = '✅ اتصال موفق — سرور پاسخ داد';
+                        el.className = 'conn-status conn-ok';
+                    } else {
+                        el.textContent = '⚠️ سرور پاسخ داد اما محتوای ناشناخته: ' + txt.slice(0, 60);
+                        el.className = 'conn-status conn-bad';
+                    }
+                })
+                .catch(err => {
+                    el.textContent = '❌ خطای اتصال: ' + err.message;
+                    el.className = 'conn-status conn-bad';
+                });
+        }
+
+        /* ================= ارسال به شیت ================= */
+
+        function buildPayload(record) {
+            return {
+                form_type: FORM_TYPE,
+                uuid: record.uuid,
+                submitter: getSubmitter(),
+                date: record.date,
+                time: record.time,
+                inspector: record.inspector,
+                saved_at: new Date(record.savedAt).toISOString(),
+                data: record.data
+            };
+        }
+
+        function sendToSheet(record) {
+            const ep = getEndpoint();
+            if (!ep) { return Promise.resolve({ ok: false, reason: 'no-endpoint' }); }
+            const payload = buildPayload(record);
+            return fetch(ep, {
+                method: 'POST',
+                redirect: 'follow',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            })
+            .then(r => r.text())
+            .then(txt => {
+                try {
+                    const j = JSON.parse(txt);
+                    if (j.ok) return { ok: true };
+                    return { ok: false, reason: j.error || txt };
+                } catch(e) {
+                    return { ok: false, reason: 'bad-response: ' + txt.slice(0, 80) };
+                }
+            })
+            .catch(err => ({ ok: false, reason: err.message }));
+        }
+
+        function markSynced(uuid, ok) {
+            const arch = getArchive();
+            const idx = arch.findIndex(r => r.uuid === uuid);
+            if (idx >= 0) {
+                arch[idx].synced = !!ok;
+                if (ok) arch[idx].syncedAt = Date.now();
+                setArchive(arch);
+            }
+        }
+
+        function syncAllUnsynced() {
+            const arch = getArchive();
+            const unsynced = arch.filter(r => !r.synced);
+            if (unsynced.length === 0) { alert('همه رکوردها قبلاً ارسال شده‌اند.'); return; }
+            if (!getEndpoint()) { alert('ابتدا آدرس Apps Script را در تنظیمات ذخیره کنید.'); return; }
+
+            let ok = 0, fail = 0, done = 0;
+            const total = unsynced.length;
+
+            const next = (i) => {
+                if (i >= total) {
+                    renderArchive();
+                    alert(`ارسال پایان یافت.\n✅ موفق: ${toPersian(ok)}\n❌ ناموفق: ${toPersian(fail)}`);
+                    return;
+                }
+                const rec = unsynced[i];
+                sendToSheet(rec).then(res => {
+                    if (res.ok) { ok++; markSynced(rec.uuid, true); }
+                    else { fail++; }
+                    done++;
+                    document.getElementById('archiveSummary').textContent =
+                        `📚 در حال ارسال... (${toPersian(done)}/${toPersian(total)})`;
+                    setTimeout(() => next(i + 1), 200);
+                });
+            };
+            next(0);
+        }
+
+        /* ================= آلارم ================= */
+
+        function initAudio() {
+            if (!audioCtx) {
+                try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+                catch(e) { console.error('Audio init error:', e); }
+            }
+        }
+
+        function scheduleAlarm(saveTime) {
+            if (alarmTimeout) { clearTimeout(alarmTimeout); alarmTimeout = null; }
+            const elapsed = Date.now() - saveTime;
+            const remaining = (2 * 60 * 60 * 1000) - elapsed;
+            if (remaining <= 0) fireAlarm();
+            else alarmTimeout = setTimeout(fireAlarm, remaining);
+        }
+
+        function fireAlarm() {
+            localStorage.setItem('glueAlarmNotified', '1');
+            try {
+                initAudio();
+                if (audioCtx) {
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+                    for (let i = 0; i < 3; i++) {
+                        setTimeout(() => {
+                            try {
+                                const osc = audioCtx.createOscillator();
+                                const gain = audioCtx.createGain();
+                                osc.connect(gain); gain.connect(audioCtx.destination);
+                                osc.frequency.value = 880; osc.type = 'sine';
+                                gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
+                                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+                                osc.start(audioCtx.currentTime);
+                                osc.stop(audioCtx.currentTime + 0.35);
+                            } catch(e) {}
+                        }, i * 600);
+                    }
+                }
+            } catch(e) { console.error('Sound error:', e); }
+
+            if ('Notification' in window && Notification.permission === 'granted') {
+                try {
+                    new Notification('⏰ زمان اندازه‌گیری وزن خشک', {
+                        body: '۲ ساعت از وزن کردن اولیه گذشته است. لطفاً وزن ظرف و چسب خشک نمونه‌ها را ثبت کنید.',
+                        tag: 'glue-alarm-2h', requireInteraction: true
+                    });
+                } catch(e) {}
+            }
+
+            setTimeout(() => {
+                alert('⏰ ۲ ساعت گذشت!\n\nزمان اندازه‌گیری وزن خشک نمونه‌هاست.\nلطفاً وزن ظرف و چسب خشک را وارد کرده و دکمه ذخیره را بزنید.');
+            }, 300);
+
+            updateAlarmStatus();
+        }
+
+        function clearAlarmState() {
+            if (alarmTimeout) { clearTimeout(alarmTimeout); alarmTimeout = null; }
+            localStorage.removeItem('glueSaveTime');
+            localStorage.removeItem('glueAlarmNotified');
+            updateAlarmStatus();
+        }
+
+        function checkPendingAlarm() {
+            const saveTimeStr = localStorage.getItem('glueSaveTime');
+            const notified = localStorage.getItem('glueAlarmNotified');
+            if (!saveTimeStr || notified === '1') return;
+            if (checkAllDryFilled()) { localStorage.removeItem('glueSaveTime'); return; }
+
+            const saveTime = parseInt(saveTimeStr);
+            const elapsed = Date.now() - saveTime;
+            if (elapsed >= 2 * 60 * 60 * 1000) setTimeout(() => fireAlarm(), 800);
+            else scheduleAlarm(saveTime);
+        }
+
+        function updateAlarmStatus() {
+            const saveTimeStr = localStorage.getItem('glueSaveTime');
+            const notified = localStorage.getItem('glueAlarmNotified');
+            const statusEl = document.getElementById('alarmStatus');
+            const timeEl = document.getElementById('alarmTimeText');
+
+            if (saveTimeStr && notified !== '1' && !checkAllDryFilled()) {
+                const alarmTime = new Date(parseInt(saveTimeStr) + 2*60*60*1000);
+                const hh = alarmTime.getHours().toString().padStart(2, '0');
+                const mm = alarmTime.getMinutes().toString().padStart(2, '0');
+                timeEl.textContent = toPersian(`${hh}:${mm}`);
+                statusEl.style.display = 'block';
+                statusEl.classList.add('active');
+            } else {
+                statusEl.style.display = 'none';
+                statusEl.classList.remove('active');
+            }
+        }
+
+        /* ================= ذخیره / بارگذاری فرم ================= */
+
+        function saveData() {
+            if ('Notification' in window && Notification.permission === 'default') {
+                Notification.requestPermission();
+            }
+            initAudio();
+
+            const data = {};
+            document.querySelectorAll('input, select').forEach(el => {
+                if(el.id && el.id.indexOf('cfg_') !== 0) data[el.id] = el.value;
+            });
+            localStorage.setItem('glueFormData', JSON.stringify(data));
+
+            if (hasAnyData()) {
+                const rec = archiveCurrentRecord();
+                if (rec) {
+                    sendToSheet(rec).then(res => {
+                        if (res.ok) {
+                            markSynced(rec.uuid, true);
+                            renderArchive();
+                        } else {
+                            console.warn('ارسال به شیت ناموفق:', res.reason);
+                            renderArchive();
+                        }
+                    });
+                }
+                populateFilters();
+                renderArchive();
+            }
+
+            const allDryFilled = checkAllDryFilled();
+
+            if (allDryFilled) {
+                clearAlarmState();
+                alert('✅ اطلاعات ذخیره شد.\n✅ در حال ارسال به شیت...\n✅ تمام اندازه‌گیری‌ها کامل است.');
+            } else {
+                let saveTimeStr = localStorage.getItem('glueSaveTime');
+                if (!saveTimeStr) {
+                    saveTimeStr = Date.now().toString();
+                    localStorage.setItem('glueSaveTime', saveTimeStr);
+                    localStorage.removeItem('glueAlarmNotified');
+                    scheduleAlarm(parseInt(saveTimeStr));
+                    alert('✅ اطلاعات اولیه ذخیره شد و در حال ارسال به شیت است.\n\n⏰ ۲ ساعت دیگر یادآوری خودکار انجام می‌شود تا وزن خشک را وارد کنید.');
+                } else {
+                    const saveTime = parseInt(saveTimeStr);
+                    const elapsed = Date.now() - saveTime;
+                    const remaining = Math.max(0, (2*60*60*1000) - elapsed);
+                    const remMin = Math.ceil(remaining / 60000);
+                    scheduleAlarm(saveTime);
+                    if (remaining > 0) {
+                        alert(`✅ اطلاعات ذخیره شد.\n\n⏰ یادآوری خودکار در ${toPersian(remMin)} دقیقه دیگر.`);
+                    } else {
+                        alert('✅ اطلاعات ذخیره شد.\n\n⏰ زمان اندازه‌گیری وزن خشک فرا رسیده است.');
+                    }
+                }
+            }
+            updateAlarmStatus();
+        }
+
+        function loadData() {
+            const saved = localStorage.getItem('glueFormData');
+            if (saved) {
+                const data = JSON.parse(saved);
+                for (const key in data) {
+                    const el = document.getElementById(key);
+                    if (el) el.value = data[key];
+                }
+            }
+        }
+
+        function clearData() {
+            if(confirm('آیا از پاک کردن فرم فعلی و شروع اندازه‌گیری جدید مطمئن هستید؟\n(بایگانی قبلی حفظ می‌شود)')) {
+                localStorage.removeItem('glueFormData');
+                clearAlarmState();
+                document.querySelectorAll('input').forEach(el => {
+                    if (el.id.indexOf('cfg_') !== 0) el.value = '';
+                });
+                document.querySelectorAll('select').forEach(el => el.selectedIndex = 0);
+                alert('🗑️ فرم پاک شد. آماده اندازه‌گیری جدید.');
+            }
+        }
+
+        /* ================= رندر خروجی ================= */
+
+        function renderOutput(getVal) {
+            const d = getVal('inp_day') || '01';
+            const m = getVal('inp_month') || '01';
+            const y = getVal('inp_year') || '1403';
+            document.getElementById('out_date').innerText = toPersian(`${y}/${m}/${d}`);
+
+            const h = getVal('inp_hour') || '00';
+            const min = getVal('inp_minute') || '00';
+            document.getElementById('out_time').innerText = toPersian(`${h}:${min}`);
+
+            const insp = getVal('inp_inspector');
+            document.getElementById('out_inspector').innerText = insp ? insp : '—';
+
+            document.getElementById('out_type_coarse').innerText = getVal('type_coarse') || '—';
+            document.getElementById('out_type_fine').innerText = getVal('type_fine') || '—';
+            document.getElementById('out_type_base').innerText = getVal('type_base') || '—';
+            document.getElementById('out_type_hardener').innerText = getVal('type_hardener') || '—';
+
+            ['co', 'fn', 'bs', 'hd'].forEach(sec => {
+                const v1 = calc(getVal(`${sec}_c1_1`), getVal(`${sec}_c2_1`), getVal(`${sec}_c3_1`));
+                const v2 = calc(getVal(`${sec}_c1_2`), getVal(`${sec}_c2_2`), getVal(`${sec}_c3_2`));
+                const v3 = calc(getVal(`${sec}_c1_3`), getVal(`${sec}_c2_3`), getVal(`${sec}_c3_3`));
+
+                document.getElementById(`out_${sec}_1`).innerText = fmtNum(getVal(`${sec}_c1_1`));
+                document.getElementById(`out_${sec}_2`).innerText = fmtNum(getVal(`${sec}_c1_2`));
+                document.getElementById(`out_${sec}_3`).innerText = fmtNum(getVal(`${sec}_c1_3`));
+
+                document.getElementById(`out_${sec}_g_1`).innerText = fmtNum(getVal(`${sec}_c2_1`));
+                document.getElementById(`out_${sec}_g_2`).innerText = fmtNum(getVal(`${sec}_c2_2`));
+                document.getElementById(`out_${sec}_g_3`).innerText = fmtNum(getVal(`${sec}_c2_3`));
+
+                document.getElementById(`out_${sec}_d_1`).innerText = fmtNum(getVal(`${sec}_c3_1`));
+                document.getElementById(`out_${sec}_d_2`).innerText = fmtNum(getVal(`${sec}_c3_2`));
+                document.getElementById(`out_${sec}_d_3`).innerText = fmtNum(getVal(`${sec}_c3_3`));
+
+                document.getElementById(`out_${sec}_p_1`).innerText = fmtPercent(v1);
+                document.getElementById(`out_${sec}_p_2`).innerText = fmtPercent(v2);
+                document.getElementById(`out_${sec}_p_3`).innerText = fmtPercent(v3);
+
+                const avg = (v1 + v2 + v3) / 3;
+                document.getElementById(`out_${sec}_avg`).innerText = fmtAvg(avg);
+            });
+        }
+
+        function updateHiddenTable() {
+            renderOutput(id => {
+                const el = document.getElementById(id);
+                return el ? el.value : '';
+            });
+        }
+
+        function captureImage(filename, onDone) {
+            if (isCapturing) { alert('لطفاً تا اتمام دانلود قبلی صبر کنید.'); return; }
+            isCapturing = true;
+            const captureArea = document.getElementById('captureArea');
+            setTimeout(() => {
+                html2canvas(captureArea, {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: '#ffffff',
+                    logging: false,
+                    onclone: (clonedDoc) => {
+                        const el = clonedDoc.getElementById('captureArea');
+                        if (el) { el.style.opacity = '1'; el.style.zIndex = '1'; }
+                    }
+                }).then(canvas => {
+                    const link = document.createElement('a');
+                    link.download = filename;
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                    isCapturing = false;
+                    if (onDone) onDone();
+                }).catch(err => {
+                    console.error('خطا در تولید عکس:', err);
+                    alert('متاسفانه در تولید عکس خطایی رخ داد. لطفا دوباره تلاش کنید.');
+                    isCapturing = false;
+                    if (onDone) onDone();
+                });
+            }, 150);
+        }
+
+        function generateAndDownload() {
+            updateHiddenTable();
+            const filename = 'فرم_جامدات_' + document.getElementById('inp_day').value + '.png';
+            captureImage(filename);
+        }
+
+        /* ================= بایگانی ================= */
+
+        function getArchive() {
+            try { return JSON.parse(localStorage.getItem(ARCHIVE_KEY) || '[]'); }
+            catch(e) { return []; }
+        }
+
+        function setArchive(arr) {
+            localStorage.setItem(ARCHIVE_KEY, JSON.stringify(arr));
+        }
+
+        function archiveCurrentRecord() {
+            const data = {};
+            document.querySelectorAll('input, select').forEach(el => {
+                if(el.id && el.id.indexOf('cfg_') !== 0) data[el.id] = el.value;
+            });
+
+            const date = `${data.inp_year}/${data.inp_month}/${data.inp_day}`;
+            const time = `${data.inp_hour}:${data.inp_minute}`;
+            const inspector = (data.inp_inspector || '').trim();
+            const id = `${date}_${time}_${inspector}`;
+
+            const arch = getArchive();
+            const idx = arch.findIndex(r => r.id === id);
+            let record;
+            if (idx >= 0) {
+                record = arch[idx];
+                record.data = data;
+                record.savedAt = Date.now();
+            } else {
+                record = {
+                    id, uuid: uid(), date, time, inspector,
+                    savedAt: Date.now(), data, synced: false
+                };
+                arch.push(record);
+            }
+            setArchive(arch);
+            return record;
+        }
+
+        function computeAverages(data) {
+            const result = {};
+            ['co', 'fn', 'hd', 'bs'].forEach(sec => {
+                const v1 = calc(data[`${sec}_c1_1`], data[`${sec}_c2_1`], data[`${sec}_c3_1`]);
+                const v2 = calc(data[`${sec}_c1_2`], data[`${sec}_c2_2`], data[`${sec}_c3_2`]);
+                const v3 = calc(data[`${sec}_c1_3`], data[`${sec}_c2_3`], data[`${sec}_c3_3`]);
+                result[sec] = (v1 + v2 + v3) / 3;
+            });
+            return result;
+        }
+
+        function populateFilters() {
+            const arch = getArchive();
+            const years = new Set(['1403', '1404', '1405', '1406']);
+            arch.forEach(r => {
+                const y = (r.date || '').split('/')[0];
+                if (y) years.add(y);
+            });
+
+            const fy = document.getElementById('filter_year');
+            const fm = document.getElementById('filter_month');
+            const fyv = fy.value, fmv = fm.value;
+
+            fy.innerHTML = '<option value="">همه سال‌ها</option>';
+            [...years].sort().forEach(y => fy.add(new Option(toPersian(y), y)));
+
+            fm.innerHTML = '<option value="">همه ماه‌ها</option>';
+            for (let i = 1; i <= 12; i++) {
+                const m = i.toString().padStart(2, '0');
+                fm.add(new Option(toPersian(m), m));
+            }
+
+            if (fyv) fy.value = fyv;
+            if (fmv) fm.value = fmv;
+        }
+
+        function renderArchive() {
+            const arch = getArchive();
+            const fy = document.getElementById('filter_year').value;
+            const fm = document.getElementById('filter_month').value;
+
+            const summary = document.getElementById('archiveSummary');
+            const unsyncedCount = arch.filter(r => !r.synced).length;
+            summary.textContent = `📚 بایگانی (${toPersian(arch.length)} رکورد — ${toPersian(unsyncedCount)} ارسال‌نشده)`;
+
+            const filtered = arch.filter(r => {
+                const parts = (r.date || '').split('/');
+                const y = parts[0], m = parts[1];
+                return (!fy || y === fy) && (!fm || m === fm);
+            });
+            filtered.sort((a, b) => b.savedAt - a.savedAt);
+
+            renderArchiveStats(filtered, fy, fm);
+            renderArchiveList(filtered);
+        }
+
+        function renderArchiveStats(records, fy, fm) {
+            const el = document.getElementById('archiveStats');
+            if (records.length === 0) { el.innerHTML = ''; return; }
+
+            let periodLabel;
+            if (fy && fm) periodLabel = `آمار ماه ${toPersian(fm)} سال ${toPersian(fy)}`;
+            else if (fy) periodLabel = `آمار سالانه ${toPersian(fy)}`;
+            else if (fm) periodLabel = `آمار ماه ${toPersian(fm)} (همه سال‌ها)`;
+            else periodLabel = 'آمار کلی (همه رکوردها)';
+
+            const sections = {
+                co: { name: 'چسب درشت', color: 'red' },
+                fn: { name: 'چسب نرم', color: 'blue' },
+                hd: { name: 'هاردنر', color: 'orange' },
+                bs: { name: 'چسب پایه', color: 'green' }
+            };
+
+            let html = `<div class="stats-title">${periodLabel} — ${toPersian(records.length)} رکورد</div>`;
+            html += '<div class="stats-grid">';
+
+            for (const sec in sections) {
+                const values = records.map(r => computeAverages(r.data)[sec]).filter(v => !isNaN(v));
+                const avg = values.length ? values.reduce((a,b) => a+b, 0) / values.length : NaN;
+                html += `
+                    <div class="stat-card">
+                        <div class="stat-label" style="color:var(--${sections[sec].color})">${sections[sec].name}</div>
+                        <div class="stat-value" style="color:var(--${sections[sec].color})">${fmtAvg(avg)}</div>
+                        <div class="stat-count">${toPersian(values.length)} رکورد معتبر</div>
+                    </div>`;
+            }
+            html += '</div>';
+            el.innerHTML = html;
+        }
+
+        function renderArchiveList(records) {
+            const list = document.getElementById('archiveList');
+            list.innerHTML = '';
+
+            if (records.length === 0) {
+                const div = document.createElement('div');
+                div.className = 'empty-msg';
+                div.textContent = 'هیچ رکوردی برای این دوره وجود ندارد.';
+                list.appendChild(div);
+                return;
+            }
+
+            records.forEach(r => {
+                const avgs = computeAverages(r.data);
+                const row = document.createElement('div');
+                row.className = 'archive-row';
+
+                const badge = r.synced
+                    ? '<span class="ar-badge badge-synced">✅ ارسال شده</span>'
+                    : '<span class="ar-badge badge-unsynced">⏳ ارسال‌نشده</span>';
+
+                const info = document.createElement('div');
+                info.innerHTML = `
+                    <div class="ar-datetime">${badge}${toPersian(r.date)} — ساعت ${toPersian(r.time)}</div>
+                    <div class="ar-inspector">بازرس: ${r.inspector || '—'}</div>
+                    <div class="ar-avgs">
+                        <span class="av red">درشت: ${fmtAvg(avgs.co)}</span>
+                        <span class="av blue">نرم: ${fmtAvg(avgs.fn)}</span>
+                        <span class="av orange">هاردنر: ${fmtAvg(avgs.hd)}</span>
+                        <span class="av green">پایه: ${fmtAvg(avgs.bs)}</span>
+                    </div>`;
+                row.appendChild(info);
+
+                const actions = document.createElement('div');
+                actions.className = 'ar-actions';
+
+                if (!r.synced) {
+                    const btnSend = document.createElement('button');
+                    btnSend.className = 'purple';
+                    btnSend.textContent = '📤 ارسال';
+                    btnSend.onclick = () => {
+                        sendToSheet(r).then(res => {
+                            if (res.ok) { markSynced(r.uuid, true); renderArchive(); alert('✅ ارسال شد.'); }
+                            else { alert('❌ ارسال ناموفق: ' + res.reason); }
+                        });
+                    };
+                    actions.appendChild(btnSend);
+                }
+
+                const btnDownload = document.createElement('button');
+                btnDownload.className = 'green';
+                btnDownload.textContent = '📸 عکس';
+                btnDownload.onclick = () => downloadRecord(r.id);
+                actions.appendChild(btnDownload);
+
+                const btnLoad = document.createElement('button');
+                btnLoad.textContent = '📝 بارگذاری';
+                btnLoad.onclick = () => loadRecord(r.id);
+                actions.appendChild(btnLoad);
+
+                const btnDelete = document.createElement('button');
+                btnDelete.className = 'del';
+                btnDelete.textContent = '🗑️';
+                btnDelete.onclick = () => deleteRecord(r.id);
+                actions.appendChild(btnDelete);
+
+                row.appendChild(actions);
+                list.appendChild(row);
+            });
+        }
+
+        function downloadRecord(id) {
+            const rec = getArchive().find(r => r.id === id);
+            if (!rec) { alert('رکورد یافت نشد.'); return; }
+
+            renderOutput(key => rec.data[key] || '');
+
+            const safeDate = (rec.date || '').replace(/\//g, '-');
+            const safeTime = (rec.time || '').replace(/:/g, '-');
+            const filename = `فرم_جامدات_${safeDate}_${safeTime}.png`;
+
+            captureImage(filename, () => { updateHiddenTable(); });
+        }
+
+        function loadRecord(id) {
+            if (!confirm('اطلاعات فرم فعلی با این رکورد بایگانی جایگزین می‌شود. ادامه می‌دهید؟')) return;
+            const rec = getArchive().find(r => r.id === id);
+            if (!rec) { alert('رکورد یافت نشد.'); return; }
+
+            for (const key in rec.data) {
+                const el = document.getElementById(key);
+                if (el && key.indexOf('cfg_') !== 0) el.value = rec.data[key];
+            }
+            localStorage.setItem('glueFormData', JSON.stringify(rec.data));
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            alert('✅ رکورد بایگانی در فرم بارگذاری شد.');
+        }
+
+        function deleteRecord(id) {
+            if (!confirm('این رکورد از بایگانی حذف شود؟')) return;
+            const arch = getArchive().filter(r => r.id !== id);
+            setArchive(arch);
+            renderArchive();
+        }
+
+        function deleteAllArchive() {
+            if (!confirm('آیا از پاک کردن کل بایگانی مطمئن هستید؟\nاین عمل قابل بازگشت نیست.')) return;
+            if (!confirm('تأیید نهایی: تمام رکوردهای بایگانی حذف شوند؟')) return;
+            localStorage.removeItem(ARCHIVE_KEY);
+            populateFilters();
+            renderArchive();
+            alert('🗑️ بایگانی پاک شد.');
+        }
+    </script>
+</body>
+</html>
